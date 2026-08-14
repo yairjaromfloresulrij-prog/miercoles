@@ -24,7 +24,7 @@ interface Task {
 let tareas: Task[] = [];
 let siguienteId = 1;
 
-const saveToDB = (tarea: Task): Promise<void> => {
+const savetoDB = (tarea: Task): Promise<void> => {
   return new Promise((resolve, reject) => {
     setTimeout(() => {
       console.log("Tarea guardada en la base de datos");
@@ -35,16 +35,24 @@ const saveToDB = (tarea: Task): Promise<void> => {
 };
 
 const addTask = async (titulo: string) => {
-  let nuevaTarea: Task = {
-    id: siguienteId,
-    title: titulo,
-    completed: false,
-  };
+  try {
+    if (titulo == "") {
+      throw new Error("El título no puede estar vacío");
+    }
 
-  await savetoDB(nuevaTarea);
-  tareas.push(nuevaTarea);
+    let nuevaTarea: Task = {
+      id: siguienteId,
+      title: titulo,
+      completed: false,
+    };
 
-  siguienteId++;
+    await savetoDB(nuevaTarea);
+    tareas.push(nuevaTarea);
+
+    siguienteId++;
+  } catch (error) {
+    console.log(error);
+  }
 };
 const markCompleted = (id: number) => {
   const tarea = tareas.find((tarea) => tarea.id === id);
