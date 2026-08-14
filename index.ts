@@ -36,14 +36,41 @@ const addTask = (titulo: string) => {
 
     siguienteId++;
 };
-const listTasks = () => {
-for (let i = 0; i < tareas.length; i++) {
-    if (tareas[i].completed == true) {
-        console.log("[" + tareas[i].id + "] " + tareas[i].title + " - completed");
-    } else {
-        console.log("[" + tareas[i].id + "] " + tareas[i].title + " - pending");
+const markCompleted = (id:number)=>{
+     const tarea = tareas.find(tarea => tarea.id === id);
+      if (tarea) {
+        tarea.completed = true;
     }
 }
+
+markCompleted(2);
+
+const filterPending = () => {
+
+    return tareas.filter(tarea => tarea.completed == false);
+
+};
+
+const filterCompleted = () => {
+
+    return tareas.filter(tarea => tarea.completed == true);
+
+};
+
+const listTasks = () => {
+   const lista = tareas.map((task) => {
+    const { id, title, completed } = task;
+   if (completed == true) {
+            return "[" + id + "] " + title + " - completed";
+        } else {
+            return "[" + id + "] " + title + " - pending";
+        }
+
+    });
+  lista.forEach((texto) => {
+        console.log(texto);
+    });
+
 };
 const removeTask = async () => {
 let id = Number(await rl.question("Escribe el ID de la tarea: "));
@@ -57,39 +84,61 @@ for (let i = 0; i < tareas.length; i++) {
 };
 let opcion = "";
 
-while (opcion != "4") {
+while (opcion != "7") {
 
-    console.log("1. Agregar tarea");
-    console.log("2. Eliminar tarea");
-    console.log("3. Listar tareas");
-    console.log("4. Salir");
+console.log("1. Agregar tarea");
+console.log("2. Eliminar tarea");
+console.log("3. Listar tareas");
+console.log("4. Marcar tarea como completada");
+console.log("5. Ver tareas pendientes");
+console.log("6. Ver tareas completadas");
+console.log("7. Salir");
 
     opcion = await rl.question("Elige una opción: ");
-    if (opcion == "1") {
 
-        let tarea = await rl.question("Escribe una tarea: ");
-        tareas.push(tarea);
+if (opcion == "1") {
 
-    } else if (opcion == "2") {
+    let tarea = await rl.question("Escribe una tarea: ");
 
-        let tarea = tareas.pop();
-        console.log("Tarea eliminada: " + tarea);
+    addTask(tarea);
 
-    } else if (opcion == "3") {
+} else if (opcion == "2") {
 
-        for (let i = 0; i < tareas.length; i++) {
-            console.log((i + 1) + ". " + tareas[i]);
-        }
+    await removeTask();
 
-    } else if (opcion == "4") {
 
-        console.log("Saliste del programa");
+} else if (opcion == "3") {
 
-    } else {
+    listTasks();
 
-        console.log("Opción incorrecta");
+} else if (opcion == "4") {
 
-    }
+    let id = Number(await rl.question("Escribe el ID de la tarea: "));
+
+    markCompleted(id);
+
+} else if (opcion == "5") {
+
+    const pendientes = filterPending();
+
+    pendientes.forEach((tarea) => {
+        console.log(tarea);
+    });
+
+} else if (opcion == "6") {
+const completadas = filterCompleted();
+
+    completadas.forEach((tarea) => {
+        console.log(tarea);
+    });
+} else if (opcion == "7") {
+
+    console.log("Saliste del programa");
+
+} else {
+
+    console.log("Opción incorrecta");
+
 }
 
 
