@@ -92,6 +92,13 @@ while (opcion != "4") {
     }
 }
 
+const markCompleted = (id:number)=>{
+     const tarea = tareas.find(tarea => tarea.id === id);
+      if (tarea) {
+        tarea.completed = true;
+    }
+}
+markCompleted(2);
 
 // 🚫 No eliminar las líneas de abajo ⬇️
 rl.close();
